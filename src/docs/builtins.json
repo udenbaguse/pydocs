@@ -1,0 +1,236 @@
+{
+  "print": {
+    "title": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+    "description": "Prints objects to the text stream `file` (default `sys.stdout`), separated by `sep` and followed by `end`.",
+    "syntax": "print(*objects, sep=' ', end='\\n', file=None, flush=False)",
+    "example": "print(\"Hello\", \"Python\", sep=\", \")"
+  },
+  "len": {
+    "title": "len(obj)",
+    "description": "Returns the number of items in a container or sequence (calls `obj.__len__()`).",
+    "syntax": "len(s) -> int",
+    "example": "items = [10, 20, 30]\ncount = len(items)  # 3"
+  },
+  "range": {
+    "title": "range(stop) / range(start, stop[, step])",
+    "description": "Returns an immutable sequence of integers from `start` (default 0) up to, but not including, `stop`.",
+    "syntax": "range(start, stop[, step])",
+    "example": "for i in range(1, 6, 2):\n    print(i)  # 1, 3, 5"
+  },
+  "map": {
+    "title": "map(function, iterable, *iterables)",
+    "description": "Returns an iterator that applies `function` to every item of `iterable`(s), yielding the results lazily.",
+    "syntax": "map(function, iterable, *iterables)",
+    "example": "numbers = [1, 2, 3]\ndoubled = list(map(lambda x: x * 2, numbers))  # [2, 4, 6]"
+  },
+  "filter": {
+    "title": "filter(function, iterable)",
+    "description": "Constructs an iterator from elements of `iterable` for which `function(item)` is truthy (or truthy items if `function` is `None`).",
+    "syntax": "filter(function, iterable)",
+    "example": "evens = list(filter(lambda x: x % 2 == 0, [1, 2, 3, 4]))  # [2, 4]"
+  },
+  "zip": {
+    "title": "zip(*iterables, strict=False)",
+    "description": "Iterates over several iterables in parallel, producing tuples with one item from each iterable.",
+    "syntax": "zip(*iterables, strict=False)",
+    "example": "names = [\"Ada\", \"Grace\"]\nages = [36, 85]\npairs = list(zip(names, ages))"
+  },
+  "enumerate": {
+    "title": "enumerate(iterable, start=0)",
+    "description": "Returns an enumerate object yielding `(index, value)` pairs starting at `start`.",
+    "syntax": "enumerate(iterable, start=0)",
+    "example": "for idx, name in enumerate([\"a\", \"b\"], start=1):\n    print(idx, name)"
+  },
+  "sorted": {
+    "title": "sorted(iterable, /, *, key=None, reverse=False)",
+    "description": "Returns a new sorted list from the items in `iterable`.",
+    "syntax": "sorted(iterable, *, key=None, reverse=False) -> list",
+    "example": "words = [\"pear\", \"apple\", \"fig\"]\nby_len = sorted(words, key=len)"
+  },
+  "reversed": {
+    "title": "reversed(seq)",
+    "description": "Returns a reverse iterator over a sequence or object implementing `__reversed__()`.",
+    "syntax": "reversed(seq)",
+    "example": "for ch in reversed(\"abc\"):\n    print(ch)  # c, b, a"
+  },
+  "sum": {
+    "title": "sum(iterable, /, start=0)",
+    "description": "Sums `start` and the items of an `iterable` from left to right and returns the total.",
+    "syntax": "sum(iterable, start=0)",
+    "example": "total = sum([1, 2, 3, 4])  # 10"
+  },
+  "min": {
+    "title": "min(iterable, *[, key, default]) / min(arg1, arg2, *args[, key])",
+    "description": "Returns the smallest item in an iterable or the smallest of two or more arguments.",
+    "syntax": "min(iterable, *, key=None, default=...)",
+    "example": "lowest = min([5, 2, 9])  # 2"
+  },
+  "max": {
+    "title": "max(iterable, *[, key, default]) / max(arg1, arg2, *args[, key])",
+    "description": "Returns the largest item in an iterable or the largest of two or more arguments.",
+    "syntax": "max(iterable, *, key=None, default=...)",
+    "example": "highest = max([5, 2, 9])  # 9"
+  },
+  "abs": {
+    "title": "abs(x)",
+    "description": "Returns the absolute value (magnitude) of a number.",
+    "syntax": "abs(x)",
+    "example": "distance = abs(-42)  # 42"
+  },
+  "round": {
+    "title": "round(number, ndigits=None)",
+    "description": "Rounds `number` to `ndigits` precision after the decimal point using round-half-to-even.",
+    "syntax": "round(number, ndigits=None)",
+    "example": "pi = round(3.14159, 2)  # 3.14"
+  },
+  "any": {
+    "title": "any(iterable)",
+    "description": "Returns `True` if any element of `iterable` is truthy; returns `False` if the iterable is empty.",
+    "syntax": "any(iterable) -> bool",
+    "example": "has_positive = any(x > 0 for x in [-2, -1, 3])  # True"
+  },
+  "all": {
+    "title": "all(iterable)",
+    "description": "Returns `True` if all elements of `iterable` are truthy (or if the iterable is empty).",
+    "syntax": "all(iterable) -> bool",
+    "example": "all_positive = all(x > 0 for x in [1, 2, 3])  # True"
+  },
+  "input": {
+    "title": "input(prompt='')",
+    "description": "Reads a line from standard input, converts it to a string (stripping the trailing newline), and returns it.",
+    "syntax": "input(prompt='') -> str",
+    "example": "name = input(\"Your name: \")"
+  },
+  "open": {
+    "title": "open(file, mode='r', buffering=-1, encoding=None, ...)",
+    "description": "Opens `file` and returns a corresponding file object. Prefer using it with a `with` statement.",
+    "syntax": "open(file, mode='r', encoding=None)",
+    "example": "with open(\"notes.txt\", \"r\", encoding=\"utf-8\") as f:\n    text = f.read()"
+  },
+  "type": {
+    "title": "type(object) / type(name, bases, dict)",
+    "description": "With one argument, returns the type of `object`. With three arguments, dynamically creates a new type.",
+    "syntax": "type(object)",
+    "example": "print(type(123))  # <class 'int'>"
+  },
+  "isinstance": {
+    "title": "isinstance(object, classinfo)",
+    "description": "Returns `True` if `object` is an instance of `classinfo` (or a subclass thereof).",
+    "syntax": "isinstance(object, classinfo) -> bool",
+    "example": "isinstance(42, (int, float))  # True"
+  },
+  "issubclass": {
+    "title": "issubclass(cls, classinfo)",
+    "description": "Returns `True` if `cls` is a subclass of `classinfo` (a class is considered a subclass of itself).",
+    "syntax": "issubclass(cls, classinfo) -> bool",
+    "example": "issubclass(bool, int)  # True"
+  },
+  "dir": {
+    "title": "dir([object])",
+    "description": "Without arguments, returns names in the current local scope. With an argument, returns valid attributes for that object.",
+    "syntax": "dir([object]) -> list[str]",
+    "example": "attrs = dir(str)"
+  },
+  "help": {
+    "title": "help([object])",
+    "description": "Invokes the built-in interactive help system or prints documentation for `object`.",
+    "syntax": "help([object])",
+    "example": "help(len)"
+  },
+  "id": {
+    "title": "id(object)",
+    "description": "Returns the unique integer identity of an object during its lifetime.",
+    "syntax": "id(object) -> int",
+    "example": "obj_id = id(\"hello\")"
+  },
+  "list": {
+    "title": "list([iterable])",
+    "description": "Mutable sequence type; constructs a new list from `iterable`, or an empty list `[]` if omitted.",
+    "syntax": "list([iterable]) -> list",
+    "example": "chars = list(\"abc\")  # ['a', 'b', 'c']"
+  },
+  "dict": {
+    "title": "dict(**kwargs) / dict(mapping, **kwargs)",
+    "description": "Mutable mapping type storing key-value pairs.",
+    "syntax": "dict(**kwargs) | dict(iterable, **kwargs)",
+    "example": "user = dict(name=\"Ada\", role=\"admin\")"
+  },
+  "set": {
+    "title": "set([iterable])",
+    "description": "Unordered mutable collection of unique hashable elements.",
+    "syntax": "set([iterable]) -> set",
+    "example": "unique = set([1, 2, 2, 3])  # {1, 2, 3}"
+  },
+  "tuple": {
+    "title": "tuple([iterable])",
+    "description": "Immutable sequence type; constructs a tuple from `iterable` or an empty tuple `()`.",
+    "syntax": "tuple([iterable]) -> tuple",
+    "example": "coords = tuple([10, 20])  # (10, 20)"
+  },
+  "str": {
+    "title": "str(object='') / str(object, encoding='utf-8', errors='strict')",
+    "description": "Immutable Unicode text sequence type; returns a string representation of `object`.",
+    "syntax": "str(object='') -> str",
+    "example": "text = str(123)  # \"123\""
+  },
+  "int": {
+    "title": "int(x=0) / int(x, base=10)",
+    "description": "Arbitrary-precision integer type; converts a number or string to an integer.",
+    "syntax": "int(x=0, base=10) -> int",
+    "example": "value = int(\"ff\", 16)  # 255"
+  },
+  "float": {
+    "title": "float(x=0.0)",
+    "description": "Double-precision floating-point number type; converts a number or string to a float.",
+    "syntax": "float(x=0.0) -> float",
+    "example": "ratio = float(\"3.5\")  # 3.5"
+  },
+  "bool": {
+    "title": "bool(x=False)",
+    "description": "Boolean type (`True` or `False`); converts a value to a boolean using Python truthiness rules.",
+    "syntax": "bool(x=False) -> bool",
+    "example": "is_non_empty = bool([1])  # True"
+  },
+  "bytes": {
+    "title": "bytes([source[, encoding[, errors]]])",
+    "description": "Immutable sequence of single bytes (integers in range `0 <= x < 256`).",
+    "syntax": "bytes(source, encoding='utf-8')",
+    "example": "raw = bytes(\"hi\", \"utf-8\")  # b'hi'"
+  },
+  "super": {
+    "title": "super([type[, object-or-type]])",
+    "description": "Returns a proxy object that delegates method calls to a parent or sibling class in the MRO.",
+    "syntax": "super().method(*args, **kwargs)",
+    "example": "class Child(Parent):\n    def __init__(self):\n        super().__init__()"
+  },
+  "property": {
+    "title": "property(fget=None, fset=None, fdel=None, doc=None)",
+    "description": "Decorator/descriptor that exposes a method as a managed attribute.",
+    "syntax": "@property\ndef attr(self): ...",
+    "example": "class Circle:\n    def __init__(self, r: float):\n        self._r = r\n    @property\n    def diameter(self) -> float:\n        return self._r * 2"
+  },
+  "staticmethod": {
+    "title": "staticmethod(function)",
+    "description": "Transforms a method into a static method that does not receive an implicit `self` or `cls` argument.",
+    "syntax": "@staticmethod\ndef func(*args): ...",
+    "example": "class Math:\n    @staticmethod\n    def add(a: int, b: int) -> int:\n        return a + b"
+  },
+  "classmethod": {
+    "title": "classmethod(function)",
+    "description": "Transforms a method into a class method that receives the class (`cls`) as its first implicit argument.",
+    "syntax": "@classmethod\ndef create(cls, *args): ...",
+    "example": "class User:\n    @classmethod\n    def guest(cls):\n        return cls(\"Guest\")"
+  },
+  "iter": {
+    "title": "iter(object) / iter(callable, sentinel)",
+    "description": "Returns an iterator object for an iterable, or calls `callable()` repeatedly until it returns `sentinel`.",
+    "syntax": "iter(object)",
+    "example": "it = iter([10, 20])\nfirst = next(it)  # 10"
+  },
+  "next": {
+    "title": "next(iterator[, default])",
+    "description": "Retrieves the next item from an iterator by calling `__next__()`, returning `default` if exhausted instead of raising `StopIteration`.",
+    "syntax": "next(iterator[, default])",
+    "example": "it = iter([10])\nval = next(it, None)  # 10"
+  }
+}

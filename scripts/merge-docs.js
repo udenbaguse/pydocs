@@ -14,6 +14,7 @@ function mergeDocs(docsDir) {
     .readdirSync(docsDir, { withFileTypes: true })
     .sort((a, b) => a.name.localeCompare(b.name));
   const merged = Object.create(null);
+  const keySources = new Map();
 
   for (const entry of entries) {
     if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
@@ -33,7 +34,21 @@ function mergeDocs(docsDir) {
       throw new Error(`Expected a JSON object in ${entry.name}`);
     }
 
-    Object.assign(merged, parsed);
+    for (const key of Object.keys(parsed)) {
+      if (Object.prototype.hasOwnProperty.call(merged, key)) {
+        throw new Error(
+          `Duplicate key "${key}" in ${entry.name} (already defined in ${keySources.get(key)})`,
+        );
+      }
+
+      const value = parsed[key];
+      if (!value || typeof value !== "object" || Array.isArray(value)) {
+        throw new Error(`Expected an object entry for key "${key}" in ${entry.name}`);
+      }
+
+      merged[key] = value;
+      keySources.set(key, entry.name);
+    }
   }
 
   return merged;
@@ -56,4 +71,8 @@ function main() {
   );
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { mergeDocs };

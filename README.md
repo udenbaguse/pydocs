@@ -14,8 +14,10 @@ Repository: https://github.com/udenbaguse/pydocs.git
 
 - `src/extension.js`: extension entry point.
 - `src/hoverProvider.js`: reusable hover provider.
+- `src/textScanner.js`: string/comment scanner (including Python f-strings).
 - `src/docsLoader.js`: JSON documentation loader.
-- `src/docs/example.json`: example documentation data.
+- `src/docs/keywords.json`: Python keyword documentation data.
+- `src/docs/builtins.json`: Python built-in function and type documentation data.
 - `webpack.config.js`: production bundle configuration.
 - `scripts/merge-docs.js`: merges JSON hover docs before bundling.
 - `scripts/minify-docs.js`: creates the minified docs file used by webpack.
@@ -40,7 +42,7 @@ Add a new key to any JSON file inside `src/docs`.
     "title": "Hover title",
     "description": "A short explanation.",
     "syntax": "keyword(value)",
-    "example": "keyword(\"example\");"
+    "example": "keyword(\"example\")"
   }
 }
 ```
@@ -51,6 +53,7 @@ The key, such as `keyword`, is the editor text that triggers the hover.
 
 ```bash
 npm run check
+npm test
 ```
 
 ## Packaging

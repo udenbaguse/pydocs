@@ -3,7 +3,7 @@
   "displayName": "Pydocs",
   "description": "Popup-hover Documentation for Python",
   "version": "0.0.1",
-  "icon": "icon.ico",
+  "icon": "icon.png",
   "publisher": "udenbaguse",
   "license": "MIT",
   "repository": {
@@ -22,8 +22,8 @@
   "main": "./out/extension.js",
   "contributes": {},
   "scripts": {
-    "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js",
-    "test": "npm run check",
+    "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js && node --check src/textScanner.js",
+    "test": "npm run check && node --test",
     "merge-docs": "node scripts/merge-docs.js",
     "minify-docs": "node scripts/minify-docs.js",
     "compile": "npm run merge-docs && npm run minify-docs && webpack --mode production",
