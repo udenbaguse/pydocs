@@ -1,223 +1,334 @@
 {
   "def": {
     "title": "def",
-    "description": "Defines a Python function or method.",
+    "description": {
+      "en": "Defines a Python function or method.",
+      "id": "Mendefinisikan fungsi atau method Python."
+    },
     "syntax": "def function_name(params) -> return_type:",
     "example": "def greet(name: str) -> str:\n    return f\"Hello, {name}!\""
   },
   "class": {
     "title": "class",
-    "description": "Defines a new class (blueprint for creating objects).",
+    "description": {
+      "en": "Defines a new class (blueprint for creating objects).",
+      "id": "Mendefinisikan kelas baru (cetak biru untuk membuat objek)."
+    },
     "syntax": "class ClassName(BaseClass):",
     "example": "class User:\n    def __init__(self, name: str):\n        self.name = name"
   },
   "return": {
     "title": "return",
-    "description": "Exits a function and optionally passes back a value to the caller.",
+    "description": {
+      "en": "Exits a function and optionally passes back a value to the caller.",
+      "id": "Keluar dari fungsi dan secara opsional mengembalikan nilai ke pemanggil."
+    },
     "syntax": "return [expression]",
     "example": "def add(a: int, b: int) -> int:\n    return a + b"
   },
   "import": {
     "title": "import",
-    "description": "Imports a module into the current namespace.",
+    "description": {
+      "en": "Imports a module into the current namespace.",
+      "id": "Mengimpor modul ke dalam namespace saat ini."
+    },
     "syntax": "import module_name [as alias]",
     "example": "import math\nimport datetime as dt"
   },
   "from": {
     "title": "from",
-    "description": "Imports specific attributes, functions, or classes from a module, or delegates in `yield from` / `raise ... from`.",
+    "description": {
+      "en": "Imports specific attributes, functions, or classes from a module, or delegates in `yield from` / `raise ... from`.",
+      "id": "Mengimpor atribut, fungsi, atau kelas tertentu dari sebuah modul, atau mendelegasikan pada `yield from` / `raise ... from`."
+    },
     "syntax": "from module_name import name [as alias]",
     "example": "from pathlib import Path\n\np = Path(\"README.md\")"
   },
   "as": {
     "title": "as",
-    "description": "Creates an alias in `import`, binds the target in `with`, or binds an exception instance in `except`.",
+    "description": {
+      "en": "Creates an alias in `import`, binds the target in `with`, or binds an exception instance in `except`.",
+      "id": "Membuat alias pada `import`, mengikat target pada `with`, atau mengikat objek exception pada `except`."
+    },
     "syntax": "import module as alias | with expr as var: | except Exc as err:",
     "example": "with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:\n    content = f.read()"
   },
   "if": {
     "title": "if",
-    "description": "Executes a block of code conditionally when its test expression evaluates to truthy.",
+    "description": {
+      "en": "Executes a block of code conditionally when its test expression evaluates to truthy.",
+      "id": "Menjalankan blok kode secara kondisional jika ekspresi uji bernilai truthy (benar)."
+    },
     "syntax": "if condition:",
     "example": "if score >= 80:\n    print(\"Pass\")"
   },
   "elif": {
     "title": "elif",
-    "description": "Checks an additional condition when preceding `if` or `elif` conditions were falsy.",
+    "description": {
+      "en": "Checks an additional condition when preceding `if` or `elif` conditions were falsy.",
+      "id": "Memeriksa kondisi tambahan ketika kondisi `if` atau `elif` sebelumnya bernilai falsy (salah)."
+    },
     "syntax": "elif condition:",
     "example": "if score >= 90:\n    grade = \"A\"\nelif score >= 80:\n    grade = \"B\""
   },
   "else": {
     "title": "else",
-    "description": "Defines a fallback block for `if`/`elif`, `try` (when no exception occurs), or loops (when not exited via `break`).",
+    "description": {
+      "en": "Defines a fallback block for `if`/`elif`, `try` (when no exception occurs), or loops (when not exited via `break`).",
+      "id": "Mendefinisikan blok cadangan untuk `if`/`elif`, `try` (saat tidak ada exception), atau perulangan (saat tidak keluar lewat `break`)."
+    },
     "syntax": "else:",
     "example": "if items:\n    print(items[0])\nelse:\n    print(\"Empty\")"
   },
   "for": {
     "title": "for",
-    "description": "Iterates over the elements of an iterable (such as a list, tuple, dict, set, or generator).",
+    "description": {
+      "en": "Iterates over the elements of an iterable (such as a list, tuple, dict, set, or generator).",
+      "id": "Melakukan iterasi pada setiap elemen dari suatu iterable (seperti list, tuple, dict, set, atau generator)."
+    },
     "syntax": "for item in iterable:",
     "example": "for i in range(3):\n    print(i)"
   },
   "while": {
     "title": "while",
-    "description": "Repeats a block of code as long as its condition evaluates to truthy.",
+    "description": {
+      "en": "Repeats a block of code as long as its condition evaluates to truthy.",
+      "id": "Mengulang blok kode selama kondisinya terus bernilai truthy (benar)."
+    },
     "syntax": "while condition:",
     "example": "count = 3\nwhile count > 0:\n    count -= 1"
   },
   "break": {
     "title": "break",
-    "description": "Immediately terminates the nearest enclosing `for` or `while` loop.",
+    "description": {
+      "en": "Immediately terminates the nearest enclosing `for` or `while` loop.",
+      "id": "Menghentikan perulangan `for` atau `while` terdekat yang membungkusnya secara langsung."
+    },
     "syntax": "break",
     "example": "for n in [1, 2, 3, 4]:\n    if n == 3:\n        break"
   },
   "continue": {
     "title": "continue",
-    "description": "Skips the rest of the current loop iteration and proceeds to the next iteration.",
+    "description": {
+      "en": "Skips the rest of the current loop iteration and proceeds to the next iteration.",
+      "id": "Melewati sisa iterasi perulangan saat ini dan langsung lanjut ke iterasi berikutnya."
+    },
     "syntax": "continue",
     "example": "for n in range(5):\n    if n % 2 == 0:\n        continue\n    print(n)"
   },
   "pass": {
     "title": "pass",
-    "description": "Null statement used as a syntactic placeholder when a statement is required but no action is needed.",
+    "description": {
+      "en": "Null statement used as a syntactic placeholder when a statement is required but no action is needed.",
+      "id": "Pernyataan kosong yang dipakai sebagai placeholder sintaks ketika sebuah statement wajib ada namun belum ada aksi."
+    },
     "syntax": "pass",
     "example": "def todo():\n    pass"
   },
   "try": {
     "title": "try",
-    "description": "Wraps a block of code to catch and handle exceptions with `except`, `else`, or `finally`.",
+    "description": {
+      "en": "Wraps a block of code to catch and handle exceptions with `except`, `else`, or `finally`.",
+      "id": "Membungkus blok kode untuk menangkap dan menangani exception menggunakan `except`, `else`, atau `finally`."
+    },
     "syntax": "try:\n    ...",
     "example": "try:\n    value = int(text)\nexcept ValueError:\n    value = 0"
   },
   "except": {
     "title": "except",
-    "description": "Catches and handles specified exceptions raised inside a `try` block.",
+    "description": {
+      "en": "Catches and handles specified exceptions raised inside a `try` block.",
+      "id": "Menangkap dan menangani exception tertentu yang terjadi di dalam blok `try`."
+    },
     "syntax": "except ExceptionType [as err]:",
     "example": "try:\n    result = 10 / x\nexcept ZeroDivisionError as err:\n    print(err)"
   },
   "finally": {
     "title": "finally",
-    "description": "Defines cleanup code that always executes after a `try` block, whether or not an exception occurred.",
+    "description": {
+      "en": "Defines cleanup code that always executes after a `try` block, whether or not an exception occurred.",
+      "id": "Mendefinisikan kode pembersihan yang selalu dijalankan setelah blok `try`, baik terjadi exception maupun tidak."
+    },
     "syntax": "finally:",
     "example": "try:\n    process()\nfinally:\n    cleanup()"
   },
   "raise": {
     "title": "raise",
-    "description": "Raises an exception explicitly, or re-raises the active exception inside an `except` block.",
+    "description": {
+      "en": "Raises an exception explicitly, or re-raises the active exception inside an `except` block.",
+      "id": "Memicu exception secara eksplisit, atau melempar ulang exception yang sedang aktif di dalam blok `except`."
+    },
     "syntax": "raise [ExceptionInstance [from cause]]",
     "example": "if age < 0:\n    raise ValueError(\"age cannot be negative\")"
   },
   "with": {
     "title": "with",
-    "description": "Enters a context manager to guarantee setup and teardown (such as closing files or locks).",
+    "description": {
+      "en": "Enters a context manager to guarantee setup and teardown (such as closing files or locks).",
+      "id": "Masuk ke context manager untuk memastikan setup dan cleanup otomatis (misalnya menutup file atau lock)."
+    },
     "syntax": "with expression [as target]:",
     "example": "with open(\"log.txt\", \"w\", encoding=\"utf-8\") as f:\n    f.write(\"done\")"
   },
   "lambda": {
     "title": "lambda",
-    "description": "Creates a small anonymous single-expression function.",
+    "description": {
+      "en": "Creates a small anonymous single-expression function.",
+      "id": "Membuat fungsi anonim singkat yang hanya terdiri dari satu ekspresi."
+    },
     "syntax": "lambda params: expression",
     "example": "square = lambda x: x * x\nprint(square(5))"
   },
   "yield": {
     "title": "yield",
-    "description": "Suspends a generator function and produces a value, resuming from the same point on the next iteration.",
+    "description": {
+      "en": "Suspends a generator function and produces a value, resuming from the same point on the next iteration.",
+      "id": "Menjeda fungsi generator dan menghasilkan sebuah nilai, lalu melanjutkan dari titik yang sama pada iterasi berikutnya."
+    },
     "syntax": "yield [expression] | yield from iterable",
     "example": "def countdown(n: int):\n    while n > 0:\n        yield n\n        n -= 1"
   },
   "async": {
     "title": "async",
-    "description": "Declares an asynchronous coroutine function, context manager (`async with`), or iterator (`async for`).",
+    "description": {
+      "en": "Declares an asynchronous coroutine function, context manager (`async with`), or iterator (`async for`).",
+      "id": "Mendeklarasikan fungsi coroutine asinkron, context manager (`async with`), atau iterator (`async for`)."
+    },
     "syntax": "async def coro(): | async with ctx: | async for item in aiter:",
     "example": "async def fetch_data():\n    return await client.get(\"/items\")"
   },
   "await": {
     "title": "await",
-    "description": "Suspends execution of an `async` coroutine until the awaited awaitable completes.",
+    "description": {
+      "en": "Suspends execution of an `async` coroutine until the awaited awaitable completes.",
+      "id": "Menjeda eksekusi coroutine `async` sampai objek awaitable yang ditunggu selesai."
+    },
     "syntax": "await awaitable",
     "example": "async def main():\n    result = await fetch_data()"
   },
   "assert": {
     "title": "assert",
-    "description": "Evaluates a condition and raises `AssertionError` if it is falsy (skipped when Python runs with `-O`).",
+    "description": {
+      "en": "Evaluates a condition and raises `AssertionError` if it is falsy (skipped when Python runs with `-O`).",
+      "id": "Mengevaluasi kondisi dan memicu `AssertionError` jika bernilai falsy (dilewati saat Python dijalankan dengan flag `-O`)."
+    },
     "syntax": "assert condition[, message]",
     "example": "assert len(items) > 0, \"items must not be empty\""
   },
   "global": {
     "title": "global",
-    "description": "Declares that listed identifiers inside a function refer to module-level global variables.",
+    "description": {
+      "en": "Declares that listed identifiers inside a function refer to module-level global variables.",
+      "id": "Menyatakan bahwa variabel yang disebutkan di dalam fungsi merujuk ke variabel global tingkat modul."
+    },
     "syntax": "global var1[, var2, ...]",
     "example": "counter = 0\n\ndef increment():\n    global counter\n    counter += 1"
   },
   "nonlocal": {
     "title": "nonlocal",
-    "description": "Declares that listed identifiers refer to variables in the nearest enclosing non-global scope.",
+    "description": {
+      "en": "Declares that listed identifiers refer to variables in the nearest enclosing non-global scope.",
+      "id": "Menyatakan bahwa variabel yang disebutkan merujuk ke variabel di scope pembungkus terdekat yang bukan global."
+    },
     "syntax": "nonlocal var1[, var2, ...]",
     "example": "def outer():\n    count = 0\n    def inner():\n        nonlocal count\n        count += 1"
   },
   "del": {
     "title": "del",
-    "description": "Deletes a variable binding, list slice/item, dictionary key, or object attribute.",
+    "description": {
+      "en": "Deletes a variable binding, list slice/item, dictionary key, or object attribute.",
+      "id": "Menghapus binding variabel, item/slice pada list, key pada dictionary, atau atribut objek."
+    },
     "syntax": "del target",
     "example": "user = {\"name\": \"Ada\", \"temp\": 1}\ndel user[\"temp\"]"
   },
   "in": {
     "title": "in",
-    "description": "Tests membership in a container/sequence, or specifies the iterable in a `for` loop or comprehension.",
+    "description": {
+      "en": "Tests membership in a container/sequence, or specifies the iterable in a `for` loop or comprehension.",
+      "id": "Memeriksa keanggotaan di dalam container/sequence, atau menentukan iterable pada loop `for` maupun comprehension."
+    },
     "syntax": "item in container | for item in iterable:",
     "example": "if \"py\" in \"python\":\n    print(\"Found\")"
   },
   "is": {
     "title": "is",
-    "description": "Tests object identity (whether two references point to the exact same object in memory, commonly used with `None`).",
+    "description": {
+      "en": "Tests object identity (whether two references point to the exact same object in memory, commonly used with `None`).",
+      "id": "Memeriksa identitas objek (apakah dua referensi menunjuk ke objek yang persis sama di memori, umum dipakai dengan `None`)."
+    },
     "syntax": "a is b | a is not b",
     "example": "if value is None:\n    value = \"default\""
   },
   "not": {
     "title": "not",
-    "description": "Boolean negation operator; returns `True` if the operand is falsy, otherwise `False`.",
+    "description": {
+      "en": "Boolean negation operator; returns `True` if the operand is falsy, otherwise `False`.",
+      "id": "Operator negasi boolean; mengembalikan `True` jika operand bernilai falsy, dan `False` jika sebaliknya."
+    },
     "syntax": "not expression",
     "example": "if not is_valid:\n    return"
   },
   "and": {
     "title": "and",
-    "description": "Short-circuit logical AND operator; returns the first falsy operand or the last operand.",
+    "description": {
+      "en": "Short-circuit logical AND operator; returns the first falsy operand or the last operand.",
+      "id": "Operator logika AND (short-circuit); mengembalikan operand falsy pertama atau operand terakhir."
+    },
     "syntax": "expr1 and expr2",
     "example": "if is_active and is_verified:\n    allow_access()"
   },
   "or": {
     "title": "or",
-    "description": "Short-circuit logical OR operator; returns the first truthy operand or the last operand.",
+    "description": {
+      "en": "Short-circuit logical OR operator; returns the first truthy operand or the last operand.",
+      "id": "Operator logika OR (short-circuit); mengembalikan operand truthy pertama atau operand terakhir."
+    },
     "syntax": "expr1 or expr2",
     "example": "name = user_input or \"Guest\""
   },
   "True": {
     "title": "True",
-    "description": "The boolean true singleton value (instance of `bool`, subclass of `int` with value `1`).",
+    "description": {
+      "en": "The boolean true singleton value (instance of `bool`, subclass of `int` with value `1`).",
+      "id": "Nilai tunggal boolean benar (instance dari `bool`, turunan `int` bernilai `1`)."
+    },
     "syntax": "True",
     "example": "is_enabled = True"
   },
   "False": {
     "title": "False",
-    "description": "The boolean false singleton value (instance of `bool`, subclass of `int` with value `0`).",
+    "description": {
+      "en": "The boolean false singleton value (instance of `bool`, subclass of `int` with value `0`).",
+      "id": "Nilai tunggal boolean salah (instance dari `bool`, turunan `int` bernilai `0`)."
+    },
     "syntax": "False",
     "example": "has_error = False"
   },
   "None": {
     "title": "None",
-    "description": "The sole value of `NoneType`, representing the absence of a value.",
+    "description": {
+      "en": "The sole value of `NoneType`, representing the absence of a value.",
+      "id": "Satu-satunya nilai dari `NoneType` yang merepresentasikan ketiadaan nilai (kosong)."
+    },
     "syntax": "None",
     "example": "def find_user(uid: int) -> dict | None:\n    return None"
   },
   "match": {
     "title": "match",
-    "description": "Starts a structural pattern matching statement (Python 3.10+).",
+    "description": {
+      "en": "Starts a structural pattern matching statement (Python 3.10+).",
+      "id": "Memulai pernyataan pencocokan pola struktural / structural pattern matching (Python 3.10+)."
+    },
     "syntax": "match subject:\n    case pattern:",
     "example": "match status:\n    case 200:\n        print(\"OK\")\n    case _:\n        print(\"Other\")"
   },
   "case": {
     "title": "case",
-    "description": "Defines a pattern branch inside a `match` statement, optionally with an `if` guard.",
+    "description": {
+      "en": "Defines a pattern branch inside a `match` statement, optionally with an `if` guard.",
+      "id": "Mendefinisikan cabang pola di dalam pernyataan `match`, opsional disertai penjaga kondisi `if`."
+    },
     "syntax": "case pattern [if guard]:",
     "example": "match point:\n    case (0, 0):\n        print(\"Origin\")\n    case (x, y) if x == y:\n        print(\"Diagonal\")"
   }

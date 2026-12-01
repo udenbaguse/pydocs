@@ -8,13 +8,19 @@ Repository: https://github.com/udenbaguse/pydocs.git
 
 - Simple hover documentation for VS Code.
 - Hover content is stored as JSON in `src/docs`.
+- Supports English (`en`) and Bahasa Indonesia (`id`) via the `pydocs.language` setting.
 - Active languages: `python`.
+
+## Settings
+
+- `pydocs.language`: Choose `"en"` (English, default) or `"id"` (Bahasa Indonesia) in VS Code Settings (`Extensions -> Pydocs`).
 
 ## Structure
 
 - `src/extension.js`: extension entry point.
 - `src/hoverProvider.js`: reusable hover provider.
 - `src/textScanner.js`: string/comment scanner (including Python f-strings).
+- `src/docLocalization.js`: English/Indonesian localization helper for hover entries and labels.
 - `src/docsLoader.js`: JSON documentation loader.
 - `src/docs/keywords.json`: Python keyword documentation data.
 - `src/docs/builtins.json`: Python built-in function and type documentation data.
@@ -40,7 +46,10 @@ Add a new key to any JSON file inside `src/docs`.
 {
   "keyword": {
     "title": "Hover title",
-    "description": "A short explanation.",
+    "description": {
+      "en": "A short explanation.",
+      "id": "Penjelasan singkat."
+    },
     "syntax": "keyword(value)",
     "example": "keyword(\"example\")"
   }

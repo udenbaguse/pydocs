@@ -20,9 +20,28 @@
     "onLanguage:python"
   ],
   "main": "./out/extension.js",
-  "contributes": {},
+  "contributes": {
+    "configuration": {
+      "title": "Pydocs",
+      "properties": {
+        "pydocs.language": {
+          "type": "string",
+          "enum": [
+            "en",
+            "id"
+          ],
+          "enumDescriptions": [
+            "English documentation",
+            "Dokumentasi Bahasa Indonesia"
+          ],
+          "default": "en",
+          "description": "Language used for Python hover documentation."
+        }
+      }
+    }
+  },
   "scripts": {
-    "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js && node --check src/textScanner.js",
+    "check": "node --check src/extension.js && node --check src/hoverProvider.js && node --check src/docsLoader.js && node --check src/textScanner.js && node --check src/docLocalization.js",
     "test": "npm run check && node --test",
     "merge-docs": "node scripts/merge-docs.js",
     "minify-docs": "node scripts/minify-docs.js",

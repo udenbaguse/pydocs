@@ -7,7 +7,7 @@ const GENERATED_FILES = new Set(["docs.json", "docs.min.json"]);
  * Load hover documentation from merged `docs.json`, or fall back to reading
  * individual JSON files inside `src/docs`.
  *
- * @returns {Record<string, { title?: string, description?: string, syntax?: string, example?: string, language?: string }>}
+ * @returns {Record<string, Record<string, unknown>>}
  */
 function loadDocs() {
   // Saat dibundle ke out/extension.js, `__dirname` akan mengarah ke folder bundel.
