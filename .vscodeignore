@@ -1,0 +1,9 @@
+.vscode/**
+.vscode-test/**
+.gitignore
+node_modules/**
+*.vsix
+debug.log
+src/**
+webpack.config.js
+scripts/

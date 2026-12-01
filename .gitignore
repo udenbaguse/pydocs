@@ -1,0 +1,13 @@
+node_modules/
+.vscode-test/
+out/
+dist/
+*.vsix
+debug.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.DS_Store
+src/docs/docs.json
+src/docs/docs.min.json
